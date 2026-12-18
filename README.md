@@ -27,6 +27,22 @@
 - 修改版仅做了静态校验（签名、zipalign、资源表、dex 结构）及个别机型反馈，未覆盖所有系统与厂商定制 ROM。
 - 上游的已知限制同样适用：仅 arm64-v8a、minSdk 26；16KB 页设备无法加载 `libhisound`（音效入口自动隐藏）；不支持离线下载；付费与会员内容需在官方 App 购买。
 
+## 源码目录
+
+[`source/`](source/) 是用 apktool 3.0.3 反编译得到的工程目录（已排除 `build/` 构建产物），包含 `AndroidManifest.xml`、`apktool.yml`、`smali/`、`res/`、`assets/`、`lib/`、`original/`、`unknown/`。三处修改均体现在该目录中：
+
+- `source/res/mipmap-anydpi/ic_launcher.xml`、`source/res/drawable-xxxhdpi/launcher_foreground.png`、`source/res/values/colors.xml`：图标；
+- `source/res/values/styles.xml`（`Theme.XimalayaLite`）、`source/AndroidManifest.xml`：状态栏主题；
+- `source/smali/jk.smali`：`AppIcon` 枚举的 29 条图标路径字符串（相对 `m` 展开为绝对坐标）。
+
+重建需要使用 JDK 21 与 apktool 3.0.3，在仓库根目录执行：
+
+```bash
+java -jar apktool_3.0.3.jar b source -o out.apk
+```
+
+生成的 `out.apk` 未签名，需要自行用 `zipalign`、`apksigner` 签名后才能安装。本仓库不包含签名密钥，因此重新签名的包无法覆盖安装上面的 `apk/` 安装包。
+
 ## 许可与致谢
 
 - 上游原创代码采用 AGPL-3.0-only，见 [LICENSE](LICENSE)；第三方组件与原生库的权利归属见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
