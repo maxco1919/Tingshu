@@ -27,10 +27,6 @@
 - 修改版仅做了静态校验（签名、zipalign、资源表、dex 结构）及个别机型反馈，未覆盖所有系统与厂商定制 ROM。
 - 上游的已知限制同样适用：仅 arm64-v8a、minSdk 26；16KB 页设备无法加载 `libhisound`（音效入口自动隐藏）；不支持离线下载；付费与会员内容需在官方 App 购买。
 
-## 预览
-
-| ![icon](docs/icon-preview.png) | ![status bar](docs/statusbar-before-after.png) |
-
 ## 许可与致谢
 
 - 上游原创代码采用 AGPL-3.0-only，见 [LICENSE](LICENSE)；第三方组件与原生库的权利归属见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
